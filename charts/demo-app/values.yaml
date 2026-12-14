@@ -1,10 +1,10 @@
 role: frontend
 image:
-  repository: ""
-  digest: ""
+  repository: gitlab.lab.home.arpa:5050/root/cicd-lab
+  digest: sha256:c7ff0300a01de4df9851d9214b39884413009320e2b4c6204d975e07c2c43686
 imagePullSecrets:
   - gitlab-registry
-apiUrl: http://demo-api.demo-app.svc.cluster.local:8080/message
+apiUrl: http://api:8080/message
 service:
   port: 8080
 resources:

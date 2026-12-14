@@ -18,10 +18,11 @@ spec:
   replicas: 1
   selector:
     matchLabels:
-      app.kubernetes.io/instance: {{ .Release.Name }}
+      app: {{ .Values.role }}
   template:
     metadata:
       labels:
+        app: {{ .Values.role }}
         app.kubernetes.io/name: demo-app
         app.kubernetes.io/instance: {{ .Release.Name }}
     spec:
@@ -37,7 +38,7 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       containers:
-        - name: {{ .Values.role }}
+        - name: app
           image: {{ printf "%s@%s" .Values.image.repository .Values.image.digest | quote }}
           imagePullPolicy: IfNotPresent
           env:

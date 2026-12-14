@@ -8,7 +8,7 @@ metadata:
 spec:
   type: ClusterIP
   selector:
-    app.kubernetes.io/instance: {{ .Release.Name }}
+    app: {{ .Values.role }}
   ports:
     - name: http
       port: {{ .Values.service.port }}
